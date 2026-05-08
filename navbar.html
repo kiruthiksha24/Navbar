@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Navbar</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    /* Navbar */
+    .navbar{
+      background:#0f172a;
+      padding:15px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:relative;
+    }
+
+    .logo{
+      color:white;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-size:18px;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#38bdf8;
+    }
+
+    /* Hamburger */
+    .menu-icon{
+      display:none;
+      font-size:30px;
+      color:white;
+      cursor:pointer;
+    }
+
+    #menu{
+      display:none;
+    }
+
+    /* Mobile View */
+    @media(max-width:768px){
+
+      .menu-icon{
+        display:block;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:#0f172a;
+        flex-direction:column;
+        text-align:center;
+        display:none;
+        padding:20px 0;
+      }
+
+      .nav-links li{
+        margin:15px 0;
+      }
+
+      #menu:checked ~ .nav-links{
+        display:flex;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+
+    <div class="logo">LOGO</div>
+
+    <label for="menu" class="menu-icon">&#9776;</label>
+    <input type="checkbox" id="menu">
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+  </nav>
+
+</body>
+</html>
